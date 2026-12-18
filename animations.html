@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zoomies — character animations</title>
+<style>
+@font-face { font-family: Fredoka; font-weight: 600; src: url(assets/fonts/fredoka-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 600; src: url(assets/fonts/nunito-latin-600-normal.woff2) format("woff2"); }
+:root { --cream: #FFF6E9; --paper: #FFFBF4; --ink: #5B4446; --soft: #8F7779; --warm: #B8625E; --line: #F0E2D0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 600 16px/1.45 Nunito, system-ui, sans-serif; }
+main { max-width: 1100px; margin: 0 auto; padding: 28px 18px 60px; }
+h1 { font: 600 36px Fredoka, sans-serif; color: var(--warm); margin: 0 0 4px; }
+h2 { font: 600 22px Fredoka, sans-serif; margin: 26px 0 10px; }
+p.sub { color: var(--soft); margin: 0 0 18px; }
+a { color: var(--warm); }
+.chars { display: flex; flex-wrap: wrap; gap: 8px; }
+button { font: 600 16px Fredoka, sans-serif; border: 0; border-radius: 14px; padding: 8px 14px; cursor: pointer; background: #FFD9C2; color: #7A3F3A; box-shadow: 0 3px 0 #E8A98E; }
+button.on { background: #DCD3F6; color: #4E4689; box-shadow: 0 3px 0 #B7AAE6; }
+.stage { margin-top: 16px; background: var(--paper); border: 2.5px solid var(--line); border-radius: 24px; overflow: hidden; position: relative; touch-action: manipulation; user-select: none; cursor: pointer; }
+.stage canvas { display: block; width: 100%; height: auto; }
+.hint { position: absolute; right: 16px; top: 12px; color: var(--soft); font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
+.cell { background: var(--paper); border: 2.5px solid var(--line); border-radius: 20px; text-align: center; padding: 8px 6px 10px; }
+.cell canvas { width: 128px; height: 128px; }
+.cell b { display: block; font: 600 17px Fredoka, sans-serif; }
+.cell span { font-size: 12.5px; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="./">← Zoomies dev site</a></p>
+  <h1>Character animations</h1>
+  <p class="sub">Pick a runner. Tap or press space on the track to hop; tap again in the air to pounce; hold to glide.</p>
+  <div class="chars" id="chars"></div>
+  <div class="stage" id="stage"><canvas id="run" width="1100" height="300"></canvas><div class="hint">tap / space</div></div>
+  <h2>All 11 animations</h2>
+  <div class="grid" id="grid"></div>
+</main>
+<script>
+const IDS = ['chr_mochi', 'chr_biscuit', 'chr_tofu', 'chr_noodle', 'chr_pudding', 'chr_juniper', 'chr_pebble', 'chr_maple'];
+const NAMES = { chr_mochi: 'Mochi', chr_biscuit: 'Biscuit', chr_tofu: 'Tofu', chr_noodle: 'Noodle', chr_pudding: 'Pudding', chr_juniper: 'Juniper', chr_pebble: 'Pebble', chr_maple: 'Maple' };
+const cache = {};
+async function load(id) { // memoized: each sheet is fetched once
+  if (!cache[id]) cache[id] = (async () => {
+    const meta = await (await fetch(`art/out/${id}.json`)).json();
+    const img = new Image(); img.src = `art/out/${meta.image}`; await img.decode();
+    return { meta, img };
+  })();
+  return cache[id];
+}
+let cur = null;
+const draw = (ctx, s, anim, f, x, y, size) => {
+  const a = s.meta.animations[anim], F = s.meta.frameSize;
+  ctx.drawImage(s.img, (f % a.frames) * F, a.row * F, F, F, x, y, size, size);
+};
+
+// Grid of every animation; one-shot animations hold their last frame briefly, then replay.
+function buildGrid(s) {
+  const g = document.getElementById('grid'); g.innerHTML = '';
+  const cells = Object.entries(s.meta.animations).map(([name, a]) => {
+    const d = document.createElement('div'); d.className = 'cell';
+    d.innerHTML = `<canvas width="256" height="256"></canvas><b>${name}</b><span>${a.frames} frames · ${a.fps} fps</span>`;
+    g.appendChild(d); return { name, a, ctx: d.querySelector('canvas').getContext('2d') };
+  });
+  return cells;
+}
+
+// Tiny hop demo: run in place over scrolling ground; tap = hop, tap in air = pounce, hold = glide.
+const run = document.getElementById('run').getContext('2d');
+const P = { y: 0, vy: 0, state: 'run', t: 0, pounced: false, holding: false, landT: 0 };
+const G = 2600, HOP = 980, POUNCE = 860, GROUND = 270, SIZE = 220;
+function press() {
+  P.holding = true;
+  if (P.state === 'run' || P.state === 'land') { P.vy = HOP; P.state = 'jump'; P.t = 0; P.pounced = false; }
+  else if (!P.pounced) { P.vy = POUNCE; P.state = 'pounce'; P.t = 0; P.pounced = true; }
+}
+const release = () => { P.holding = false; };
+const stage = document.getElementById('stage');
+stage.addEventListener('pointerdown', (e) => { e.preventDefault(); press(); });
+addEventListener('pointerup', release);
+addEventListener('keydown', (e) => { if (e.code === 'Space' && !e.repeat) { e.preventDefault(); press(); } });
+addEventListener('keyup', (e) => { if (e.code === 'Space') release(); });
+
+let cells = [], last = performance.now(), scroll = 0, clock = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; clock += dt;
+  if (cur) {
+    // physics for the demo only; the real game uses Box2D with a fixed 60 Hz step
+    if (P.state !== 'run' && P.state !== 'land') {
+      const g = P.holding && P.vy < 0 && P.state !== 'pounce' ? G * 0.22 : G;
+      P.vy -= g * dt; P.y += P.vy * dt;
+      if (P.state === 'jump' && P.vy < 0) P.state = 'fall';
+      if (P.state === 'pounce' && P.t > 6 / 18) P.state = 'fall';
+      if (P.state === 'fall' && P.holding && P.vy < -60) P.state = 'glide';
+      if (P.state === 'glide' && !P.holding) P.state = 'fall';
+      if (P.y <= 0) { P.y = 0; P.vy = 0; P.state = 'land'; P.t = 0; }
+    } else if (P.state === 'land' && P.t > 4 / 16) { P.state = 'run'; P.t = 0; }
+    P.t += dt;
+    scroll = (scroll + dt * 420) % 120;
+    const W = run.canvas.width;
+    run.clearRect(0, 0, W, 300);
+    run.fillStyle = '#F2E4D2'; run.fillRect(0, GROUND - 6, W, 40);
+    run.fillStyle = '#FFFBF4';
+    for (let x = -scroll; x < W; x += 120) { run.beginPath(); run.ellipse(x + 40, GROUND + 10, 26, 6, 0, 0, Math.PI * 2); run.fill(); }
+    const a = cur.meta.animations[P.state];
+    let f = Math.floor(P.t * a.fps);
+    f = a.loop ? f % a.frames : Math.min(f, a.frames - 1);
+    if (P.state === 'run') f = Math.floor(clock * a.fps) % a.frames;
+    // sprite frames already include the jump "bob", so offset by world height minus that
+    draw(run, cur, P.state, f, 180, GROUND - SIZE + 18 - P.y * 0.25, SIZE);
+    for (const c of cells) {
+      const n = c.a.frames, total = c.a.loop ? n : n + Math.round(c.a.fps * 0.6);
+      let k = Math.floor(clock * c.a.fps) % total; if (k >= n) k = n - 1;
+      c.ctx.clearRect(0, 0, 256, 256); draw(c.ctx, cur, c.name, k, 0, 0, 256);
+    }
+  }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+async function pick(id) {
+  document.querySelectorAll('#chars button').forEach((b) => b.classList.toggle('on', b.dataset.id === id));
+  cur = await load(id); cells = buildGrid(cur);
+}
+document.getElementById('chars').innerHTML = IDS.map((id) => `<button data-id="${id}">${NAMES[id]}</button>`).join('');
+document.querySelectorAll('#chars button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.id)));
+pick('chr_mochi');
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zoomies — dev site</title>
+<style>
+@font-face { font-family: Fredoka; font-weight: 600; src: url(assets/fonts/fredoka-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 600; src: url(assets/fonts/nunito-latin-600-normal.woff2) format("woff2"); }
+:root { --cream: #FFF6E9; --paper: #FFFBF4; --ink: #5B4446; --soft: #8F7779; --warm: #B8625E; --line: #F0E2D0; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 600 16px/1.5 Nunito, system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 40px 20px 60px; }
+h1 { font: 600 48px Fredoka, sans-serif; color: var(--warm); margin: 0; }
+p.sub { color: var(--soft); margin: 4px 0 28px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+a.card { display: block; text-decoration: none; color: inherit; background: var(--paper); border: 2.5px solid var(--line); border-radius: 24px; padding: 18px 20px; box-shadow: 0 3px 0 #EBDCC8; transition: transform .12s; }
+a.card:hover { transform: translateY(-2px); }
+a.card b { display: block; font: 600 22px Fredoka, sans-serif; color: var(--ink); margin-bottom: 4px; }
+a.card span { color: var(--soft); font-size: 15px; }
+footer { margin-top: 36px; color: var(--soft); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Zoomies</h1>
+  <p class="sub">Development preview. Not the released game; please don't share this link.</p>
+  <div class="cards">
+    <a class="card" href="animations.html"><b>Animations</b><span>All 8 runners and their 11 animations. Tap to hop.</span></a>
+    <a class="card" href="art/style-board.html"><b>Art board</b><span>Palette, cast, biomes, UI and the do/don't rules.</span></a>
+    <a class="card" href="tools/revenue-calculator.html"><b>Revenue calculator</b><span>Estimate Poki income from playtime, players and ads.</span></a>
+  </div>
+  <footer>Build <span id="build">e23a0ee</span></footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Zoomies — art direction board</title>
+<style>
+@font-face { font-family: Fredoka; font-weight: 600; src: url(../assets/fonts/fredoka-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Fredoka; font-weight: 700; src: url(../assets/fonts/fredoka-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 600; src: url(../assets/fonts/nunito-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 800; src: url(../assets/fonts/nunito-latin-800-normal.woff2) format("woff2"); }
+:root {
+  --cream: #FFF6E9; --paper: #FFFBF4; --fur: #FFF9F2;
+  --line-warm: #B8625E; --line-cool: #8C86C8;
+  --shade-pink: #F6C9D3; --shade-lav: #D9CDF2; --blush: #F5AE9F;
+  --eye: #3A2826; --ink: #5B4446; --ink-soft: #8F7779;
+  --sun: #F6D06A; --mint: #BFE6D6; --sky: #CFE3F7; --peach: #FFD9C2;
+}
+* { box-sizing: border-box; margin: 0; }
+body { width: 1600px; background: var(--cream); font-family: Nunito, sans-serif; color: var(--ink); }
+.board { position: relative; padding: 56px 64px 64px; overflow: hidden; }
+.bg { position: absolute; inset: 0; z-index: 0; }
+.board > *:not(.bg) { position: relative; z-index: 1; }
+h1 { font-family: Fredoka; font-weight: 700; font-size: 64px; color: var(--line-warm); letter-spacing: .5px; }
+h1 span { color: var(--line-cool); }
+.sub { font-weight: 600; font-size: 20px; color: var(--ink-soft); margin-top: 4px; }
+h2 { font-family: Fredoka; font-weight: 600; font-size: 28px; color: var(--ink); margin: 40px 0 16px; }
+h2 small { font-family: Nunito; font-weight: 600; font-size: 16px; color: var(--ink-soft); margin-left: 10px; }
+.card { background: var(--paper); border-radius: 28px; padding: 22px 24px; box-shadow: 0 3px 0 #EBDCC8, 0 10px 24px rgba(140, 110, 100, .10); border: 2.5px solid #F0E2D0; }
+.row { display: flex; gap: 22px; }
+.cast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.sprite { width: 240px; height: 240px; margin: 0 auto; background-repeat: no-repeat; background-size: 1920px auto; }
+.char { text-align: center; padding: 14px 10px 20px; }
+.char svg { width: 300px; height: 300px; display: block; margin: 0 auto; }
+.char b { font-family: Fredoka; font-weight: 600; font-size: 26px; color: var(--ink); display: block; }
+.char i { font-style: normal; font-size: 15px; color: var(--ink-soft); display: block; margin-top: 4px; line-height: 1.35; }
+.swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 14px; }
+.sw { text-align: center; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.sw div { height: 74px; border-radius: 20px; border: 2.5px solid rgba(91, 68, 70, .12); margin-bottom: 6px; }
+.sw b { display: block; color: var(--ink); font-size: 14px; }
+.biomes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.biome { border-radius: 24px; height: 150px; position: relative; overflow: hidden; border: 2.5px solid rgba(91, 68, 70, .12); }
+.biome span { position: absolute; left: 14px; bottom: 10px; font-family: Fredoka; font-weight: 600; font-size: 19px; color: var(--ink); background: rgba(255, 251, 244, .85); padding: 3px 12px; border-radius: 14px; }
+.ui { display: grid; grid-template-columns: 520px 1fr; gap: 28px; align-items: start; }
+.clear { text-align: center; padding: 30px 34px 30px; }
+.clear .t { font-family: Fredoka; font-weight: 700; font-size: 38px; color: var(--line-warm); }
+.stars { margin: 6px 0 4px; }
+.quote { font-size: 21px; font-weight: 600; line-height: 1.45; color: var(--ink); margin: 18px 6px 4px; }
+.who { font-size: 15px; color: var(--ink-soft); font-weight: 600; }
+.btns { display: flex; gap: 14px; margin-top: 24px; }
+.btn { flex: 1; height: 64px; border-radius: 22px; font-family: Fredoka; font-weight: 600; font-size: 22px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn.free { background: #FFCFB8; color: #7A3F3A; box-shadow: 0 5px 0 #E8A98E; }
+.btn.ad { background: #DCD3F6; color: #4E4689; box-shadow: 0 5px 0 #B7AAE6; }
+.notes { font-size: 17px; line-height: 1.6; }
+.notes li { margin: 0 0 8px 20px; }
+.notes b { color: var(--ink); }
+.icons { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 8px; }
+.icons figure { text-align: center; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+.icons svg { width: 92px; height: 92px; display: block; }
+.dont { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.dont h3 { font-family: Fredoka; font-weight: 600; font-size: 21px; margin-bottom: 8px; }
+.yes h3 { color: #4E8F72; } .no h3 { color: var(--line-warm); }
+</style>
+</head>
+<body>
+<div class="board" id="board">
+  <svg class="bg" id="bg" width="1600" height="100%" preserveAspectRatio="none"></svg>
+
+  <h1>Zoomies <span>· art direction</span></h1>
+  <div class="sub">Soft pastel, hand-drawn, cosy. Every line wobbles a little, like it was drawn by someone who loves the characters.</div>
+
+  <h2>The launch cast <small>the real in-game sprites · 11 animations each, see art/out/preview.gif</small></h2>
+  <div class="cast" id="cast"></div>
+
+  <h2>Palette <small>fills stay creamy, outlines drift warm → cool along the stroke</small></h2>
+  <div class="card"><div class="swatches" id="swatches"></div></div>
+
+  <h2>Biomes <small>five cosy places to run through</small></h2>
+  <div class="biomes" id="biomes"></div>
+
+  <h2>Screens &amp; icons <small>sticker-like UI on cream cards</small></h2>
+  <div class="ui">
+    <div class="card clear">
+      <div class="t">Level 7 cleared!</div>
+      <div class="stars" id="stars"></div>
+      <div class="quote">“Somewhere, a sock is reunited with its other sock. It could be today.”</div>
+      <div class="who">— a hopeful laundry basket</div>
+      <div class="btns">
+        <div class="btn free">Next level ▸</div>
+        <div class="btn ad">🎬 Double Treats</div>
+      </div>
+    </div>
+    <div>
+      <div class="card notes">
+        <ul>
+          <li><b>Lines:</b> 4–6 px at 1×, slightly uneven, colour drifting from rosy brown to lavender. Outlines "boil" (re-wobble) every other animation frame for a hand-drawn feel, while movement stays at 60 fps.</li>
+          <li><b>Faces:</b> tiny dark oval eyes set low and wide, one white glint each, peach blush right under the eyes. Mouths are a small "ω" or nothing at all.</li>
+          <li><b>Shading:</b> soft airbrushed pink and lavender on the lower half of each shape, never hard cel shadows.</li>
+          <li><b>Proportions:</b> head is about 60% of the body height; paws are little nubs. Each animal must be recognisable from its silhouette alone at 64 px.</li>
+          <li><b>Type:</b> Fredoka for titles, Nunito for text. Both are free under the Open Font License.</li>
+          <li><b>Ads:</b> the free button is always as big as the 🎬 one and comes first. Ad buttons are lavender, never green (Poki rule).</li>
+        </ul>
+      </div>
+      <div class="card" style="margin-top:18px">
+        <div style="font-family:Fredoka;font-weight:600;font-size:20px">Powers</div>
+        <div class="icons" id="icons"></div>
+      </div>
+    </div>
+  </div>
+
+  <h2>How we avoid the "AI slop" look</h2>
+  <div class="dont">
+    <div class="card yes notes"><h3>Do</h3><ul>
+      <li>One consistent hand: same line weight, same eye size, same blush on everyone.</li>
+      <li>Flat creamy fills plus one soft shading layer; let the paper grain show.</li>
+      <li>Small imperfections on purpose: a wobbly line, a lopsided ear, a stray sparkle.</li>
+      <li>A few deliberate colours per screen, with lots of cream breathing room.</li>
+    </ul></div>
+    <div class="card no notes"><h3>Don't</h3><ul>
+      <li>Glossy 3D highlights, rim lights, lens flares or heavy bloom.</li>
+      <li>Rainbow gradients, neon, or more than one accent colour fighting for attention.</li>
+      <li>Over-detailed fur, big sparkly anime eyes, or random extra details.</li>
+      <li>Perfect vector circles with uniform 1 px strokes, which look like stock clip-art.</li>
+    </ul></div>
+  </div>
+</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+// Seeded PRNG so the board renders identically every time.
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// Shared defs: wobbly line filter, outline gradient, soft shading gradients, paper grain.
+const DEFS = (id, seed) => `
+<defs>
+  <clipPath id="clip${id}"><path d="M150 74 C 214 74 236 118 234 150 C 232 194 194 214 150 214 C 106 214 68 194 66 150 C 64 118 86 74 150 74 Z"/><path d="M104 196 Q98 262 150 262 Q202 262 196 196 Z"/></clipPath>
+  <filter id="wob${id}" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${seed}" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="soft${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  <filter id="blur${id}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.2"/></filter>
+  <filter id="grain${id}"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="${seed + 3}"/>
+    <feColorMatrix values="0 0 0 0 0.55  0 0 0 0 0.42  0 0 0 0 0.42  0 0 0 0.10 0"/></filter>
+  <linearGradient id="ln${id}" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B8625E"/><stop offset=".55" stop-color="#A9709A"/><stop offset="1" stop-color="#8C86C8"/>
+  </linearGradient>
+  <radialGradient id="sh${id}" cx=".5" cy="1" r=".75">
+    <stop offset="0" stop-color="#E7B9DA" stop-opacity=".95"/><stop offset=".55" stop-color="#F3CFD8" stop-opacity=".55"/><stop offset="1" stop-color="#FFF9F2" stop-opacity="0"/>
+  </radialGradient>
+</defs>`;
+
+// Sprite sheets are 8 columns x 11 rows of 256 px frames; row 9 is "idle" (see out/*.json).
+const CAST = [
+  ['chr_mochi', 'Mochi', 'Cream cat · nervous about everything, runs anyway. The starter.'],
+  ['chr_biscuit', 'Biscuit', 'Corgi · treats every run as a very important job. Loses count of Treats.'],
+  ['chr_tofu', 'Tofu', 'White bunny · hums a song nobody knows, says hello to every cloud.'],
+  ['chr_noodle', 'Noodle', 'Dachshund · dignified. Every trip over a cushion is a tragedy.'],
+  ['chr_pudding', 'Pudding', 'Pug · thinks deeply about what a snack truly is.'],
+  ['chr_juniper', 'Juniper', 'Shiba · refuses to look impressed. Checks the high score twice.'],
+  ['chr_pebble', 'Pebble', 'Hamster · smallest in the house, plans to be the fastest.'],
+  ['chr_maple', 'Maple', 'Red panda · apologises to every obstacle it jumps over.'],
+];
+const IDLE_ROW = 9, K = 240 / 256;
+document.getElementById('cast').innerHTML = CAST.map(([id, n, d]) =>
+  `<div class="card char"><div class="sprite" style="background-image:url(out/${id}.png);background-position:0 -${IDLE_ROW * 256 * K}px"></div><b>${n}</b><i>${d}</i></div>`).join('');
+
+const SW = [
+  ['Fur cream', '#FFF9F2'], ['Background', '#FFF6E9'], ['Line warm', '#B8625E'], ['Line cool', '#8C86C8'],
+  ['Shade pink', '#F6C9D3'], ['Shade lavender', '#D9CDF2'], ['Blush', '#F5AE9F'], ['Eyes', '#3A2826'],
+  ['Sparkle', '#F6D06A'], ['Mint', '#BFE6D6'], ['Sky', '#CFE3F7'], ['Peach', '#FFD9C2'],
+  ['Text', '#5B4446'], ['Text soft', '#8F7779'], ['Button', '#FFCFB8'], ['🎬 button', '#DCD3F6'],
+];
+document.getElementById('swatches').innerHTML = SW.map(([n, h]) =>
+  `<div class="sw"><div style="background:${h}"></div><b>${n}</b>${h}</div>`).join('');
+
+const BI = [
+  ['Midnight Living Room', '#FBE9DC', '#FFF6E9', '#F6D06A'],
+  ['Dewdrop Garden', '#DDF0F4', '#F2FAEF', '#F3BFC9'],
+  ['Rainy Market Lane', '#FFE9D2', '#FFF6E9', '#CFE3F7'],
+  ['Laundry Rooftops', '#FFE1CF', '#E6DDF3', '#D98C7E'],
+  ['Cloud Meadow', '#D9D3F3', '#CFE3F7', '#FFFFFF'],
+];
+document.getElementById('biomes').innerHTML = BI.map(([n, a, b, c], i) => {
+  const r = rng(100 + i); let deco = '';
+  for (let k = 0; k < 7; k++) deco += `<circle cx="${(r() * 300) | 0}" cy="${(r() * 80) | 0}" r="${2 + r() * 3}" fill="${c}" opacity=".9"/>`;
+  return `<div class="biome" style="background:linear-gradient(${a},${b})">
+    <svg viewBox="0 0 300 150" width="100%" height="100%" preserveAspectRatio="none" style="position:absolute;inset:0">${deco}
+    <path d="M0 112 Q40 96 80 108 T160 104 T240 110 T300 102 V150 H0 Z" fill="${c}" opacity=".45"/>
+    <path d="M0 126 Q60 116 120 124 T240 122 T300 120 V150 H0 Z" fill="#FFFBF4" opacity=".9"/></svg>
+    <span>${n}</span></div>`;
+}).join('');
+
+// Power badges: round stickers with one simple glyph each.
+const POW = [
+  ['Zoomies Dash', '#FFD9C2', '<path d="M30 50 L52 50 M36 40 L58 40 M36 60 L58 60" stroke="#B8625E" stroke-width="6" stroke-linecap="round"/><path d="M58 32 L72 46 L58 60" fill="none" stroke="#B8625E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ['Bubble Shield', '#CFE3F7', '<circle cx="46" cy="46" r="20" fill="#FFFFFF" fill-opacity=".6" stroke="#8C86C8" stroke-width="5"/><path d="M36 38 Q40 32 46 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>'],
+  ['Snack Magnet', '#F6C9D3', '<path d="M30 34 V50 A16 16 0 0 0 62 50 V34" fill="none" stroke="#B8625E" stroke-width="9" stroke-linecap="round"/><path d="M30 34 V40 M62 34 V40" stroke="#FFF9F2" stroke-width="9"/>'],
+  ['Sleepy Time', '#D9CDF2', '<path d="M28 58 Q20 58 22 50 Q22 42 32 44 Q34 34 46 36 Q56 32 60 42 Q70 42 68 52 Q68 58 60 58 Z" fill="#FFFFFF" stroke="#8C86C8" stroke-width="4.5" stroke-linejoin="round"/><text x="58" y="32" font-family="Fredoka" font-weight="700" font-size="18" fill="#8C86C8">z</text>'],
+  ['Balloon Ride', '#FFF1B8', '<path d="M46 18 C62 18 66 32 64 40 C62 50 52 56 46 58 C40 56 30 50 28 40 C26 32 30 18 46 18 Z" fill="#F5AE9F" stroke="#B8625E" stroke-width="4"/><path d="M46 58 Q42 66 48 74" fill="none" stroke="#B8625E" stroke-width="3" stroke-linecap="round"/><path d="M38 28 Q40 24 44 23" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>'],
+];
+document.getElementById('icons').innerHTML = POW.map(([n, bg, g], i) =>
+  `<figure><svg viewBox="0 0 92 92">${DEFS('p' + i, 60 + i)}<g filter="url(#wobp${i})"><circle cx="46" cy="46" r="38" fill="${bg}" stroke="url(#lnp${i})" stroke-width="5"/>${g}</g></svg>${n}</figure>`).join('');
+
+document.getElementById('stars').innerHTML = [0, 1, 2].map(i =>
+  `<svg width="58" height="58" viewBox="0 0 60 60" style="margin:0 4px">${DEFS('s' + i, 80 + i)}<path filter="url(#wobs${i})" d="M30 6 L37 22 L54 23 L41 35 L45 52 L30 43 L15 52 L19 35 L6 23 L23 22 Z" fill="${i < 2 ? '#F6D06A' : '#F3E8D8'}" stroke="url(#lns${i})" stroke-width="4" stroke-linejoin="round"/></svg>`).join('');
+
+// Background: white paw prints + yellow sparkles scattered on cream.
+(function () {
+  const bg = document.getElementById('bg'), H = document.getElementById('board').scrollHeight, r = rng(7);
+  bg.setAttribute('height', H); bg.setAttribute('viewBox', `0 0 1600 ${H}`);
+  let s = '';
+  for (let i = 0; i < 46; i++) {
+    const x = r() * 1600, y = r() * H, a = r() * 60 - 30, k = .7 + r() * .6;
+    s += `<g transform="translate(${x} ${y}) rotate(${a}) scale(${k})" fill="#FFFFFF" opacity=".95">
+      <ellipse cx="0" cy="8" rx="11" ry="9"/><circle cx="-11" cy="-6" r="4.6"/><circle cx="-4" cy="-12" r="4.6"/><circle cx="5" cy="-12" r="4.6"/><circle cx="12" cy="-5" r="4.6"/></g>`;
+  }
+  for (let i = 0; i < 40; i++) {
+    const x = r() * 1600, y = r() * H, k = .5 + r() * .9;
+    s += `<path transform="translate(${x} ${y}) scale(${k})" d="M0 -10 Q2 -2 10 0 Q2 2 0 10 Q-2 2 -10 0 Q-2 -2 0 -10 Z" fill="#F6D06A" opacity=".85"/>`;
+  }
+  bg.innerHTML = s;
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "frameSize": 256,
+  "image": "chr_tofu.png",
+  "animations": {
+    "run": {
+      "row": 0,
+      "frames": 8,
+      "fps": 16,
+      "loop": true
+    },
+    "jump": {
+      "row": 1,
+      "frames": 4,
+      "fps": 12,
+      "loop": false
+    },
+    "pounce": {
+      "row": 2,
+      "frames": 6,
+      "fps": 18,
+      "loop": false
+    },
+    "glide": {
+      "row": 3,
+      "frames": 6,
+      "fps": 10,
+      "loop": true
+    },
+    "fall": {
+      "row": 4,
+      "frames": 4,
+      "fps": 10,
+      "loop": true
+    },
+    "land": {
+      "row": 5,
+      "frames": 4,
+      "fps": 16,
+      "loop": false
+    },
+    "stumble": {
+      "row": 6,
+      "frames": 6,
+      "fps": 14,
+      "loop": false
+    },
+    "hurt": {
+      "row": 7,
+      "frames": 6,
+      "fps": 12,
+      "loop": false
+    },
+    "boost": {
+      "row": 8,
+      "frames": 6,
+      "fps": 16,
+      "loop": true
+    },
+    "idle": {
+      "row": 9,
+      "frames": 8,
+      "fps": 8,
+      "loop": true
+    },
+    "cheer": {
+      "row": 10,
+      "frames": 8,
+      "fps": 12,
+      "loop": true
+    }
+  }
+}
